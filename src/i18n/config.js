@@ -45,7 +45,7 @@ export const translations = {
       woascht: { title: 'Woascht Wohl — Business Website', desc: 'Responsive business website for a schnapps distillery. Product pages, events, contact form. Built with Astro.' },
       ai: { title: 'Self-Hosted AI Infrastructure', desc: 'Complete AI infrastructure with multiple LLMs, vector embeddings, memory systems, and automation pipelines. Docker, Linux, Ollama. Running on dedicated server hardware.' },
       youtube: { title: 'YouTube Channel & Video Production', desc: 'Complete YouTube channel setup: branding, logo, banner, video production, playlist management, SEO-optimized descriptions.' },
-      services: { title: 'WWFP Web & Media Services', desc: 'Services page offering web development, AI integration, video production, graphic design, and server administration. 100% of profits support WWFP non-profit work.' },
+      services: { title: 'WWFP Web Services', desc: 'Services page offering web development and server & DevOps — the technology runs live on our own projects. 100% of profits support WWFP non-profit work.' },
     },
     about: {
       title: 'About Me',
@@ -99,7 +99,7 @@ export const translations = {
       woascht: { title: 'Woascht Wohl — Business Website', desc: 'Responsive Business-Website für eine Schnapsbrennerei. Produktseiten, Events, Kontaktformular. Gebaut mit Astro.' },
       ai: { title: 'Self-Hosted AI Infrastructure', desc: 'Komplette AI-Infrastruktur mit mehreren LLMs, Vector-Embeddings, Memory-Systemen und Automatisierungs-Pipelines. Docker, Linux, Ollama. Läuft auf dedizierter Server-Hardware.' },
       youtube: { title: 'YouTube Channel & Video Production', desc: 'Kompletter YouTube-Channel: Branding, Logo, Banner, Video-Produktion, Playlist-Management, SEO-optimierte Beschreibungen.' },
-      services: { title: 'WWFP Web & Media Services', desc: 'Services-Seite für Web-Entwicklung, AI-Integration, Video-Produktion, Grafik-Design und Server-Administration. 100% des Gewinns unterstützt die WWFP Nonprofit-Arbeit.' },
+      services: { title: 'WWFP Web-Leistungen', desc: 'Leistungsseite für Web-Entwicklung und Server & DevOps — die Technologie läuft live auf unseren eigenen Projekten. 100% des Gewinns unterstützt die WWFP Nonprofit-Arbeit.' },
     },
     about: {
       title: 'Über mich',
@@ -153,7 +153,7 @@ export const translations = {
       woascht: { title: 'Woascht Wohl — Site d\'entreprise', desc: 'Site web responsive pour une distillerie. Pages produits, événements, formulaire de contact. Construit avec Astro.' },
       ai: { title: 'Infrastructure AI Auto-Hébergée', desc: 'Infrastructure AI complète avec plusieurs LLMs, vector embeddings, systèmes de mémoire et pipelines d\'automatisation. Docker, Linux, Ollama.' },
       youtube: { title: 'Chaîne YouTube & Production Vidéo', desc: 'Chaîne YouTube complète: branding, logo, bannière, production vidéo, gestion des playlists, descriptions SEO.' },
-      services: { title: 'WWFP Web & Media Services', desc: 'Page de services: développement web, intégration AI, production vidéo, design graphique, administration serveur. 100% des profits soutiennent le travail non lucratif de WWFP.' },
+      services: { title: 'WWFP Services Web', desc: "Page de services : développement web et serveurs & DevOps — la technologie tourne en direct sur nos propres projets. 100% des profits soutiennent le travail non lucratif de WWFP." },
     },
     about: {
       title: 'À propos de moi',
@@ -207,7 +207,7 @@ export const translations = {
       woascht: { title: 'Woascht Wohl — Sitio empresarial', desc: 'Sitio web responsive para una destilería. Páginas de productos, eventos, formulario de contacto. Construido con Astro.' },
       ai: { title: 'Infraestructura AI Autoalojada', desc: 'Infraestructura AI completa con múltiples LLMs, vector embeddings, sistemas de memoria y pipelines de automatización. Docker, Linux, Ollama.' },
       youtube: { title: 'Canal de YouTube & Producción de Video', desc: 'Canal de YouTube completo: branding, logo, banner, producción de video, gestión de playlists, descripciones SEO.' },
-      services: { title: 'WWFP Web & Media Services', desc: 'Página de servicios: desarrollo web, integración AI, producción de video, diseño gráfico, administración de servidores. El 100% de las ganancias apoya el trabajo sin fines de lucro de WWFP.' },
+      services: { title: 'WWFP Servicios Web', desc: 'Página de servicios: desarrollo web y servidores & DevOps — la tecnología funciona en vivo en nuestros propios proyectos. El 100% de las ganancias apoya el trabajo sin fines de lucro de WWFP.' },
     },
     about: {
       title: 'Sobre mí',
@@ -261,7 +261,7 @@ export const translations = {
       woascht: { title: 'Woascht Wohl — Sito aziendale', desc: 'Sito web responsive per una distilleria. Pagine prodotto, eventi, modulo di contatto. Costruito con Astro.' },
       ai: { title: 'Infrastruttura AI Self-Hosted', desc: 'Infrastruttura AI completa con multipli LLM, vector embeddings, sistemi di memoria e pipeline di automazione. Docker, Linux, Ollama.' },
       youtube: { title: 'Canale YouTube & Produzione Video', desc: 'Canale YouTube completo: branding, logo, banner, produzione video, gestione playlist, descrizioni SEO.' },
-      services: { title: 'WWFP Web & Media Services', desc: 'Pagina servizi: sviluppo web, integrazione AI, produzione video, design grafico, amministrazione server. Il 100% dei profitti sostiene il lavoro no-profit di WWFP.' },
+      services: { title: 'WWFP Servizi Web', desc: 'Pagina servizi: sviluppo web e server & DevOps — la tecnologia gira in live sui nostri progetti. Il 100% dei profitti sostiene il lavoro no-profit di WWFP.' },
     },
     about: {
       title: 'Su di me',
