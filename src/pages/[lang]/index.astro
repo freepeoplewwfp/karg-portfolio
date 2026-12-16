@@ -1,5 +1,9 @@
 ---
 import { languages, defaultLang, getTranslations } from '../../i18n/config.js';
+import kargChatJs from '../../karg-chat-widget.js?raw';
+
+const { lang } = Astro.props;
+const widgetScript = kargChatJs.replace('const lang = "de"', `const lang = "${lang}"`);
 
 export async function getStaticPaths() {
   return Object.keys(languages).map(code => ({
@@ -8,7 +12,6 @@ export async function getStaticPaths() {
   }));
 }
 
-const { lang } = Astro.props;
 const t = getTranslations(lang);
 const langPrefix = lang === defaultLang ? '' : `/${lang}`;
 
@@ -59,11 +62,11 @@ const projects = [
 
 const services = [
   { icon: '🎨', title: t.services.webDesign.title, text: t.services.webDesign.text },
-  { icon: '💻', title: t.services.development.title, text: t.services.development.text },
-  { icon: '📱', title: t.services.responsive.title, text: t.services.responsive.text },
-  { icon: '🔍', title: t.services.seo.title, text: t.services.seo.text },
-  { icon: '⚡', title: t.services.performance.title, text: t.services.performance.text },
-  { icon: '🤝', title: t.services.handover.title, text: t.services.handover.text }
+  { icon: '🤖', title: t.services.aiChat.title, text: t.services.aiChat.text },
+  { icon: '📱', title: t.services.appDev.title, text: t.services.appDev.text },
+  { icon: '⚡', title: t.services.aiServices.title, text: t.services.aiServices.text },
+  { icon: '🖥️', title: t.services.server.title, text: t.services.server.text },
+  { icon: '🎬', title: t.services.video.title, text: t.services.video.text }
 ];
 
 ---
@@ -542,6 +545,296 @@ const services = [
       font-size: 0.85rem;
     }
 
+    /* === CHATAPP === */
+    .chatapp-box {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 2rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+
+    .chatapp-box p {
+      color: var(--text-dim);
+      line-height: 1.7;
+    }
+
+    .chatapp-prices {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1rem;
+      margin: 1.5rem 0;
+    }
+
+    .price-card {
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.2rem;
+    }
+
+    .price-card .price {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .price-card .price-label {
+      font-weight: 600;
+      color: var(--text);
+      margin: .2rem 0 .5rem;
+    }
+
+    .price-card p { font-size: .9rem; }
+
+    .chatapp-note {
+      font-size: .85rem;
+      margin-bottom: 1.5rem;
+    }
+
+    @media (max-width: 600px) {
+      .chatapp-box { padding: 1.2rem; }
+    }
+
+    /* === KARG CHAT WIDGET === */
+    .karg-chat-container {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 99999;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    .karg-chat-toggle {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 60px;
+      height: 60px;
+      background: linear-gradient(135deg, #e94560 0%, #0f3460 100%);
+      border: none;
+      border-radius: 50%;
+      cursor: pointer;
+      box-shadow: 0 4px 16px #e9456066;
+      transition: transform .3s, box-shadow .3s;
+    }
+
+    .karg-chat-toggle:hover {
+      transform: scale(1.08);
+      box-shadow: 0 6px 20px #e9456080;
+    }
+
+    .karg-chat-icon { font-size: 1.8rem; }
+
+    .karg-chat-badge {
+      position: absolute;
+      top: -4px;
+      right: -4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      background: #e94560;
+      color: #fff;
+      border: 2px solid #0f0f0f;
+      border-radius: 50%;
+      font-size: .7rem;
+      font-weight: 700;
+    }
+
+    .karg-chat-window {
+      position: absolute;
+      bottom: 75px;
+      right: 0;
+      display: flex;
+      flex-direction: column;
+      width: 380px;
+      height: 550px;
+      max-height: calc(100vh - 120px);
+      background: #1a1a1a;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 8px 32px #0006;
+      animation: .3s karg-chat-slide-up;
+    }
+
+    @keyframes karg-chat-slide-up {
+      0% { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .karg-chat-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 20px;
+      background: linear-gradient(135deg, #e94560 0%, #0f3460 100%);
+      color: #fff;
+      flex-shrink: 0;
+    }
+
+    .karg-chat-header-info {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .karg-chat-avatar { font-size: 1.8rem; }
+    .karg-chat-title { font-size: 1rem; font-weight: 600; }
+    .karg-chat-status { font-size: .75rem; opacity: .8; }
+
+    .karg-chat-close {
+      background: none;
+      border: none;
+      color: #fff;
+      font-size: 1.2rem;
+      padding: 4px 8px;
+      cursor: pointer;
+      opacity: .7;
+      transition: opacity .2s;
+    }
+
+    .karg-chat-close:hover { opacity: 1; }
+
+    .karg-chat-messages {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 16px;
+      background: #0f0f0f;
+      flex: 1;
+      overflow-y: auto;
+      scroll-behavior: smooth;
+    }
+
+    .karg-chat-messages::-webkit-scrollbar { width: 6px; }
+    .karg-chat-messages::-webkit-scrollbar-thumb { background: #333; border-radius: 3px; }
+
+    .karg-chat-bubble {
+      max-width: 85%;
+      padding: 10px 14px;
+      border-radius: 14px;
+      font-size: .9rem;
+      line-height: 1.5;
+      word-wrap: break-word;
+    }
+
+    .karg-chat-bubble--bot {
+      background: #242424;
+      color: #f5f5f5;
+      align-self: flex-start;
+      border-bottom-left-radius: 4px;
+    }
+
+    .karg-chat-bubble--user {
+      background: #e94560;
+      color: #fff;
+      align-self: flex-end;
+      border-bottom-right-radius: 4px;
+    }
+
+    .karg-chat-quickactions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .karg-chat-quickbtn {
+      background: #242424;
+      color: #f5f5f5;
+      border: 1px solid #333;
+      border-radius: 20px;
+      padding: 8px 14px;
+      font-size: .82rem;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: all .2s;
+    }
+
+    .karg-chat-quickbtn:hover { color: #e94560; border-color: #e94560; }
+
+    .karg-chat-typing-dots {
+      display: flex;
+      gap: 4px;
+      padding: 4px 0;
+    }
+
+    .karg-chat-typing-dots span {
+      width: 8px;
+      height: 8px;
+      background: #666;
+      border-radius: 50%;
+      animation: 1.4s infinite karg-typing-bounce;
+    }
+
+    .karg-chat-typing-dots span:nth-child(2) { animation-delay: .2s; }
+    .karg-chat-typing-dots span:nth-child(3) { animation-delay: .4s; }
+
+    @keyframes karg-typing-bounce {
+      0%, 60%, to { opacity: .4; transform: translateY(0); }
+      30% { opacity: 1; transform: translateY(-8px); }
+    }
+
+    .karg-chat-input-area {
+      padding: 12px 16px;
+      background: #1a1a1a;
+      border-top: 1px solid #333;
+      flex-shrink: 0;
+    }
+
+    .karg-chat-input-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .karg-chat-input {
+      flex: 1;
+      padding: 10px 16px;
+      background: #0f0f0f;
+      color: #f5f5f5;
+      border: 1px solid #333;
+      border-radius: 24px;
+      font-size: .9rem;
+      outline: none;
+      transition: border-color .2s;
+    }
+
+    .karg-chat-input:focus { border-color: #e94560; }
+
+    .karg-chat-send {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      background: #e94560;
+      color: #fff;
+      border: none;
+      border-radius: 50%;
+      flex-shrink: 0;
+      cursor: pointer;
+      transition: all .2s;
+    }
+
+    .karg-chat-send:hover { background: #ff5570; transform: scale(1.05); }
+
+    .karg-chat-disclaimer {
+      margin-top: 6px;
+      text-align: center;
+      color: #555;
+      font-size: .68rem;
+    }
+
+    @media (max-width: 768px) {
+      .karg-chat-container { bottom: 15px; right: 15px; }
+      .karg-chat-window { width: calc(100vw - 30px); height: calc(100vh - 100px); bottom: 70px; right: 0; }
+    }
+
     /* === RESPONSIVE === */
     @media (max-width: 768px) {
       nav { padding: 1rem 1rem; }
@@ -584,6 +877,7 @@ const services = [
       <ul id="navmenu">
         <li><a href={`${langPrefix}/#services`}>{t.nav.services}</a></li>
         <li><a href={`${langPrefix}/#portfolio`}>{t.nav.portfolio}</a></li>
+        <li><a href={`${langPrefix}/#chatapp`}>{t.nav.chatapp}</a></li>
         <li><a href={`${langPrefix}/#about`}>{t.nav.about}</a></li>
         <li><a href={`${langPrefix}/#contact`}>{t.nav.contact}</a></li>
       </ul>
@@ -676,6 +970,33 @@ const services = [
   </section>
 
   <!-- CONTACT -->
+  <section id="chatapp">
+    <h2 class="section-title">{t.chatapp.title}</h2>
+    <p class="section-subtitle">{t.chatapp.subtitle}</p>
+    <div class="chatapp-box">
+      <p>{t.chatapp.intro}</p>
+      <div class="chatapp-prices">
+        <div class="price-card">
+          <div class="price">{t.chatapp.price1.price}</div>
+          <div class="price-label">{t.chatapp.price1.label}</div>
+          <p>{t.chatapp.price1.text}</p>
+        </div>
+        <div class="price-card">
+          <div class="price">{t.chatapp.price2.price}</div>
+          <div class="price-label">{t.chatapp.price2.label}</div>
+          <p>{t.chatapp.price2.text}</p>
+        </div>
+        <div class="price-card">
+          <div class="price">{t.chatapp.price3.price}</div>
+          <div class="price-label">{t.chatapp.price3.label}</div>
+          <p>{t.chatapp.price3.text}</p>
+        </div>
+      </div>
+      <p class="chatapp-note">{t.chatapp.note}</p>
+      <a href="#contact" class="btn btn-primary">{t.chatapp.cta}</a>
+    </div>
+  </section>
+
   <section id="contact">
     <h2 class="section-title">{t.contact.title}</h2>
     <p class="section-subtitle">{t.contact.subtitle}</p>
@@ -749,6 +1070,49 @@ const services = [
       }
     });
   </script>
+
+  <div id="karg-chat" class="karg-chat-container">
+    <button id="karg-chat-toggle" class="karg-chat-toggle" aria-label="Chat with Christian Karg">
+      <span class="karg-chat-icon">💬</span>
+      <span class="karg-chat-badge" id="karg-chat-badge">!</span>
+    </button>
+    <div id="karg-chat-window" class="karg-chat-window" style="display:none">
+      <div class="karg-chat-header">
+        <div class="karg-chat-header-info">
+          <span class="karg-chat-avatar">💻</span>
+          <div>
+            <div class="karg-chat-title">Christian Karg — Assistant</div>
+            <div class="karg-chat-status" id="karg-chat-status">Online</div>
+          </div>
+        </div>
+        <button id="karg-chat-close" class="karg-chat-close" aria-label="Close chat">✕</button>
+      </div>
+      <div id="karg-chat-messages" class="karg-chat-messages">
+        <div class="karg-chat-bubble karg-chat-bubble--bot">
+          <div class="karg-chat-bubble-text" id="karg-chat-greeting">Hi! I'm Christian's assistant. How can I help with your web project?</div>
+        </div>
+        <div class="karg-chat-quickactions" id="karg-chat-quickactions">
+          <button class="karg-chat-quickbtn" data-question="What services do you offer?">Services</button>
+          <button class="karg-chat-quickbtn" data-question="How much does a website cost?">Pricing</button>
+          <button class="karg-chat-quickbtn" data-question="How long does a project take?">Timeline</button>
+          <button class="karg-chat-quickbtn" data-question="How do I get started?">Get Started</button>
+        </div>
+      </div>
+      <div class="karg-chat-input-area">
+        <div class="karg-chat-input-wrap">
+          <input type="text" id="karg-chat-input" class="karg-chat-input" placeholder="Type a message..." maxlength="500" autocomplete="off">
+          <button id="karg-chat-send" class="karg-chat-send" aria-label="Send message">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="22" y1="2" x2="11" y2="13"></line>
+              <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+            </svg>
+          </button>
+        </div>
+        <div class="karg-chat-disclaimer">AI Assistant · For direct inquiries: <a href="mailto:chris@karg.design">chris@karg.design</a></div>
+      </div>
+    </div>
+  </div>
+  <script set:html={widgetScript}></script>
 
 </body>
 </html>
