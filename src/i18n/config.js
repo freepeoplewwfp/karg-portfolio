@@ -15,6 +15,7 @@ export const translations = {
     hero: {
       title: 'Web Developer & Designer',
       subtitle: 'Modern, responsive websites for small businesses and nonprofits. Based in Dornbirn, Austria. Every project supports the WWFP non-profit mission.',
+      status: 'In development — we’re still testing and refining everything internally. No active outside clients yet.',
       viewWork: 'View My Work',
       getInTouch: 'Get in Touch',
     },
@@ -69,6 +70,7 @@ export const translations = {
     hero: {
       title: 'Web Developer & Designer',
       subtitle: 'Moderne, responsive Websites für kleine Unternehmen und Nonprofits. Sitz in Dornbirn, Österreich.',
+      status: 'In der Aufbauphase — wir testen und verfeinern alles noch intern. Noch keine aktiven Fremdkunden.',
       viewWork: 'Meine Arbeiten ansehen',
       getInTouch: 'Kontakt aufnehmen',
     },
@@ -123,6 +125,7 @@ export const translations = {
     hero: {
       title: 'Web Developer & Designer',
       subtitle: 'Sites web modernes et responsives pour petites entreprises et associations. Basé à Dornbirn, Autriche.',
+      status: 'En phase de développement — nous testons et affinons encore tout en interne. Pas encore de clients externes actifs.',
       viewWork: 'Voir mon travail',
       getInTouch: 'Me contacter',
     },
@@ -177,6 +180,7 @@ export const translations = {
     hero: {
       title: 'Web Developer & Designer',
       subtitle: 'Sitios web modernos y responsives para pequeñas empresas y organizaciones sin fines de lucro. Basado en Dornbirn, Austria.',
+      status: 'En fase de desarrollo — seguimos probando y afinando todo en interno. Todavía sin clientes externos activos.',
       viewWork: 'Ver mi trabajo',
       getInTouch: 'Contáctame',
     },
@@ -231,6 +235,7 @@ export const translations = {
     hero: {
       title: 'Web Developer & Designer',
       subtitle: 'Siti web moderni e responsivi per piccole aziende e organizzazioni no-profit. Basato a Dornbirn, Austria.',
+      status: 'In fase di sviluppo — stiamo ancora testando e rifinando tutto in interno. Ancora nessun cliente esterno attivo.',
       viewWork: 'Vedi il mio lavoro',
       getInTouch: 'Contattami',
     },

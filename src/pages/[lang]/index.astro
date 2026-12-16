@@ -212,6 +212,7 @@ const services = [
 
     /* === HERO === */
     .hero {
+
       min-height: 100vh;
       display: flex;
       flex-direction: column;
@@ -228,6 +229,18 @@ const services = [
       position: absolute;
       top: 0; left: 0; right: 0; bottom: 0;
       background: radial-gradient(circle at 50% 50%, rgba(233, 69, 96, 0.15) 0%, transparent 60%);
+    }
+
+    .status-pill {
+      display: inline-block;
+      margin-bottom: 1.2rem;
+      padding: 0.5rem 1rem;
+      border: 1px solid var(--accent);
+      border-radius: 999px;
+      color: var(--text);
+      font-size: 0.95rem;
+      font-weight: 600;
+      background: rgba(233, 69, 96, 0.12);
     }
 
     .hero h1 {
@@ -890,6 +903,7 @@ const services = [
 
   <!-- HERO -->
   <section class="hero" id="top">
+    <span class="status-pill">{t.hero.status}</span>
     <h1>Web Developer <span class="accent">&</span> Designer</h1>
     <p>{t.hero.subtitle}</p>
     <div class="cta">
